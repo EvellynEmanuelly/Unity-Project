@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.4.0 — 2026-12-27
+Fonte, cores antigas modernas e catálogo maior (pedido da Evy):
+- Tipografia moderna: Sora nos títulos e Inter no texto (Google Fonts, reserva
+  do sistema), no lugar da fonte padrão
+- Visual de volta às cores da versão antiga — azul-marinho `#051650` e roxo
+  `#8f2dff` — em acabamento moderno 2026/2027 (vidro, degradês, arredondado)
+- Catálogo de 10 para **18 jogos** (Elden Ring, God of War Ragnarök, Hogwarts
+  Legacy, Cyberpunk 2077, Red Dead Redemption 2, Forza Horizon 5, EA Sports
+  FC 26 e Minecraft), com gênero, plataformas e novas avaliações ilustrativas
+  (nota + quantidade) nos cards, no carrossel e no detalhe
+- **Capas oficiais dos jogos** (Steam/Rockstar/Wikimedia) otimizadas em WebP
+  e embutidas localmente (`js/capas.js`), com selo de nota; marcas e artes
+  pertencem aos respectivos donos, uso ilustrativo em loja fictícia de estudo
+
 ## v1.3.0 — 2026-12-27
 Layout gamer roxo (etapa 3):
 - Identidade roxa moderna e arredondada combinando com o portfólio: navegação
