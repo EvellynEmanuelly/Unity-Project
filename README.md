@@ -4,7 +4,7 @@ Loja **fictícia** de assinatura de jogos (estilo Game Pass), projeto acadêmico
 HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine Unity** —
 é um site. Nenhuma cobrança real é feita.
 
-**Versão atual: 1.2.0** (legacy-v1 + site rodando dentro do portfólio — ver `CHANGELOG.md`).
+**Versão atual: 1.3.0** (layout gamer roxo — ver `CHANGELOG.md`).
 
 ▶️ **Rodando no portfólio:** https://evellynemanuelly.github.io/projetos/unity-project/
 
@@ -52,3 +52,5 @@ confirmation.php  confirmação com dados escapados
 - v1.1.0 — limpeza e correção da base (segurança, CSS único, JS próprio).
 - v1.2.0 — detalhe/checkout simulado, formulário local sem PHP e site rodando
   dentro do portfólio.
+- v1.3.0 — layout gamer roxo moderno e arredondado (hero, catálogo, planos e
+  formulário polidos; temas claro/escuro).

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.0 — 2026-12-27
+Layout gamer roxo (etapa 3):
+- Identidade roxa moderna e arredondada combinando com o portfólio: navegação
+  em pílula de vidro, hero com brilho roxo/rosa e selos de resumo, capas com
+  profundidade, cards e planos com elevação ao passar o mouse/toque
+- Plano Ultimate em destaque com selo "Mais completo"; vantagens com ícone em
+  círculo e texto abaixo (nada atrás de ícone)
+- Formulário, diálogos e rodapé polidos; temas claro/escuro mantidos e
+  mobile sem rolagem lateral
+
 ## v1.2.0 — 2026-12-27
 Legacy + site no portfólio:
 - `legacy-v1/` com a v1.0 original preservada como era (nota no README dela)
