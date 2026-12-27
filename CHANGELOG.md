@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.2 — 2026-12-27
+Correção definitiva dos filtros ainda brancos no celular: a causa era cache
+— o HTML novo (?v=5) carregava o `styles.css` antigo guardado no aparelho
+(GitHub Pages manda `Cache-Control: max-age=600` e o CSS não tinha versão
+na URL). Agora `styles.css`, `js/capas.js` e `js/scripts.js` são pedidos
+com `?v=1.5.2`, então qualquer mudança futura de visual chega na hora.
+
 ## v1.5.1 — 2026-12-27
 Correção dos filtros no celular (print da Evy): card de vidro, labels acima
 dos campos, inputs/selects arredondados em largura total com estilo próprio

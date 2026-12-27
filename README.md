@@ -4,7 +4,7 @@ Loja **fictícia** de assinatura de jogos (estilo Game Pass), projeto acadêmico
 HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine Unity** —
 é um site. Nenhuma cobrança real é feita.
 
-**Versão atual: 1.5.1** (30 jogos com capas oficiais e filtros de busca/gênero/plataforma/ordenação — ver `CHANGELOG.md`).
+**Versão atual: 1.5.2** (30 jogos com capas oficiais e filtros de busca/gênero/plataforma/ordenação — ver `CHANGELOG.md`).
 
 ▶️ **Rodando no portfólio:** https://evellynemanuelly.github.io/projetos/unity-project/
 
@@ -62,3 +62,5 @@ confirmation.php  confirmação com dados escapados
   gênero, plataforma, ordenação e contador).
 - v1.5.1 — correção visual dos filtros no mobile (card de vidro, labels
   acima, campos arredondados nos dois temas).
+- v1.5.2 — assets versionados na URL (`?v=1.5.2`) contra cache do CSS/JS
+  (causa dos filtros brancos no celular mesmo após a v1.5.1).
