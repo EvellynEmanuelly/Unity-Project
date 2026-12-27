@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.5.0 — 2026-12-27
+Catálogo maior com filtros (pedido da Evy):
+- De 18 para **30 jogos** (+12: Baldur's Gate 3, Stardew Valley, Hades,
+  Hollow Knight, Terraria, Portal 2, DOOM Eternal, Resident Evil 4, Sekiro,
+  Persona 5 Royal, Street Fighter 6 e Celeste), com capas oficiais otimizadas
+  em WebP local, avaliações ilustrativas, gênero e plataformas
+- **Filtros combináveis** no catálogo: busca por nome (sem acento), gênero,
+  plataforma e ordenação por avaliação ou nome, com botão limpar e contador
+  "Mostrando X de 30 jogos"; layout adaptado ao celular
+
 ## v1.4.0 — 2026-12-27
 Fonte, cores antigas modernas e catálogo maior (pedido da Evy):
 - Tipografia moderna: Sora nos títulos e Inter no texto (Google Fonts, reserva

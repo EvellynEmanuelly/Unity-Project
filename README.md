@@ -4,13 +4,13 @@ Loja **fictícia** de assinatura de jogos (estilo Game Pass), projeto acadêmico
 HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine Unity** —
 é um site. Nenhuma cobrança real é feita.
 
-**Versão atual: 1.4.0** (fonte moderna, cores da versão antiga em visual 2026/2027, 18 jogos com capas oficiais — ver `CHANGELOG.md`).
+**Versão atual: 1.5.0** (30 jogos com capas oficiais e filtros de busca/gênero/plataforma/ordenação — ver `CHANGELOG.md`).
 
 ▶️ **Rodando no portfólio:** https://evellynemanuelly.github.io/projetos/unity-project/
 
 ## O que tem no projeto
 
-- Página inicial com navbar, hero, carrossel de destaques e catálogo com 18 jogos (gênero, plataformas e avaliações ilustrativas)
+- Página inicial com navbar, hero, carrossel de destaques e catálogo com 30 jogos (gênero, plataformas, avaliações ilustrativas e filtros combináveis)
 - Planos de assinatura fictícios (Mobile, Desktop e Ultimate)
 - Tema claro e escuro com um único CSS (variáveis), preferência salva no aparelho
 - Formulário de contato com processamento em PHP (validação, CSRF, honeypot anti-spam
@@ -58,3 +58,5 @@ confirmation.php  confirmação com dados escapados
 - v1.4.0 — fonte Sora/Inter, cores da v1.0 (azul-marinho + roxo) em visual
   moderno 2026/2027, catálogo com 18 jogos, capas oficiais em WebP local
   e avaliações ilustrativas com gênero/plataformas.
+- v1.5.0 — catálogo expandido para 30 jogos e filtros combináveis (busca,
+  gênero, plataforma, ordenação e contador).
