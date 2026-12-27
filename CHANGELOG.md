@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.1 — 2026-12-27
+Correção dos filtros no celular (print da Evy): card de vidro, labels acima
+dos campos, inputs/selects arredondados em largura total com estilo próprio
+nos temas claro/escuro (sem o branco padrão do Android), grade de 2 colunas
+no desktop e 1 coluna no mobile, botão limpar alinhado.
+
 ## v1.5.0 — 2026-12-27
 Catálogo maior com filtros (pedido da Evy):
 - De 18 para **30 jogos** (+12: Baldur's Gate 3, Stardew Valley, Hades,
