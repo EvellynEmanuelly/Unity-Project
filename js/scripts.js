@@ -15,7 +15,8 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 const cards=document.getElementById("cards");
 games.forEach(([title,score,stars,desc,cover])=>{
   const card=el("article","card");
-  const a=el("a","cover cover-"+cover);a.href="#assinatura";a.setAttribute("aria-label",title+" — ver planos de assinatura");
+  const a=el("button","cover cover-"+cover);a.type="button";a.setAttribute("aria-label",title+" — ver detalhes");
+  a.addEventListener("click",()=>openDetail(title,score,stars,desc,cover));
   a.append(el("span","",title));
   const body=el("div","card-body");
   body.append(el("h3","",title));
@@ -49,14 +50,22 @@ document.querySelectorAll("[data-carousel]").forEach(btn=>btn.addEventListener("
 }));
 // CSRF + validação do formulário de contato
 const form=document.getElementById("contact-form"),status=document.getElementById("form-status");
+let phpReady=false;
 fetch("csrf.php",{credentials:"same-origin",headers:{Accept:"application/json"}})
   .then(r=>r.ok?r.json():Promise.reject(new Error("csrf")))
-  .then(d=>{if(d&&typeof d.token==="string")document.getElementById("csrf-token").value=d.token;})
-  .catch(()=>{status.textContent="Formulário indisponível sem servidor PHP — o processamento real está no repositório.";});
+  .then(d=>{if(d&&typeof d.token==="string"&&d.token){document.getElementById("csrf-token").value=d.token;phpReady=true;}})
+  .catch(()=>{phpReady=false;});
 form.addEventListener("submit",e=>{
   const name=form.name.value.trim(),email=form.email.value.trim(),comment=form.comment.value.trim();
   if(!name||name.length>80||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>120||!comment||comment.length>1000){
-    e.preventDefault();status.textContent="Confira nome, e-mail válido e comentário (até 1000 caracteres).";
+    e.preventDefault();status.textContent="Confira nome, e-mail válido e comentário (até 1000 caracteres).";return;
+  }
+  if(form.website.value){e.preventDefault();return;}
+  if(!phpReady){
+    e.preventDefault();
+    saveLocal("unityplay-mensagens",{name,email,comment,at:new Date().toISOString()});
+    status.textContent="Mensagem recebida, "+name+"! Salva só neste aparelho (sem servidor PHP aqui). Obrigado pelo contato.";
+    form.reset();
   }
 });
 // Newsletter (demonstração local, sem envio)
@@ -67,5 +76,55 @@ news.addEventListener("submit",e=>{
   newsStatus.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     ?"Inscrição registrada nesta demonstração. Obrigado!"
     :"Digite um e-mail válido.";
-  if(newsStatus.textContent.startsWith("Inscrição"))news.reset();
+  if(newsStatus.textContent.startsWith("Inscrição")){saveLocal("unityplay-newsletter",{email,at:new Date().toISOString()});news.reset();}
 });
+
+// Armazenamento local validado (demonstração no aparelho)
+function loadLocal(key){
+  try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];}
+  catch(e){return[];}
+}
+function saveLocal(key,item){
+  const list=loadLocal(key);list.push(item);
+  try{localStorage.setItem(key,JSON.stringify(list.slice(-20)));}catch(e){}
+}
+// Detalhe do jogo
+const detail=document.getElementById("detail-dialog");
+function openDetail(title,score,stars,desc,cover){
+  document.getElementById("detail-cover").className="cover cover-"+cover;
+  document.getElementById("detail-cover-title").textContent=title;
+  document.getElementById("detail-title").textContent=title;
+  const r=document.getElementById("detail-rating");
+  r.textContent="★".repeat(stars)+"☆".repeat(5-stars)+" "+score;
+  r.setAttribute("aria-label","Avaliação "+score+" de 5");
+  document.getElementById("detail-desc").textContent=desc;
+  detail.showModal();
+}
+// Checkout simulado dos planos (loja fictícia, sem cobrança)
+const plans={Mobile:"R$ 19,99/mês",Desktop:"R$ 39,99/mês",Ultimate:"R$ 49,99/mês"};
+const checkout=document.getElementById("checkout-dialog"),checkoutForm=document.getElementById("checkout-form"),
+  checkoutStatus=document.getElementById("checkout-status");
+let selectedPlan=null;
+document.querySelectorAll("[data-plan]").forEach(btn=>btn.addEventListener("click",()=>{
+  selectedPlan=btn.dataset.plan;
+  document.getElementById("checkout-plan").textContent="Plano "+selectedPlan+" — "+plans[selectedPlan]+" (valor fictício)";
+  checkoutStatus.textContent="";
+  checkout.showModal();
+}));
+checkoutForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("checkout-name").value.trim(),
+    email=document.getElementById("checkout-email").value.trim(),
+    method=document.getElementById("checkout-method").value;
+  if(!selectedPlan||!plans[selectedPlan]||!name||name.length>80||
+     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>120||
+     !["Pix fictício","Cartão fictício","Boleto fictício"].includes(method)){
+    checkoutStatus.textContent="Confira nome, e-mail válido e forma de pagamento fictícia.";return;
+  }
+  saveLocal("unityplay-assinaturas",{plan:selectedPlan,price:plans[selectedPlan],name,email,method,at:new Date().toISOString()});
+  checkoutStatus.textContent="Assinatura simulada confirmada, "+name+"! Plano "+selectedPlan+" ("+plans[selectedPlan]+") via "+method+". Nenhuma cobrança real foi feita.";
+  checkoutForm.reset();
+});
+document.querySelectorAll("dialog [data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+document.querySelectorAll("dialog [data-close-link]").forEach(a=>a.addEventListener("click",()=>a.closest("dialog").close()));
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));

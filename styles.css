@@ -57,3 +57,13 @@ footer{background:var(--surface);border-top:1px solid var(--border);margin-top:2
 .copyright{text-align:center;color:var(--muted);padding:0 1rem 1.6rem;margin:0}
 @media (max-width:760px){.nav-toggle{display:flex}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--border);padding:.6rem 1.2rem 1rem}.menu.open{display:flex}.menu a{padding:.65rem 0}.contact{grid-template-columns:1fr}.carousel-btn{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+button.cover{border:0;cursor:pointer;font:inherit;text-align:left;width:100%}
+.plan .btn{width:100%}
+.dialog{border:1px solid var(--border);border-radius:26px;background:var(--surface);color:var(--text);padding:1.6rem;width:min(480px,92vw);box-shadow:var(--shadow);position:relative}
+.dialog::backdrop{background:rgba(3,6,24,.66);backdrop-filter:blur(3px)}
+.dialog h2{margin:.8rem 0 .2rem}
+.dialog .cover{flex:none;width:100%;aspect-ratio:16/9}
+.dialog-close{position:absolute;top:.7rem;right:.7rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:1.4rem;cursor:pointer;z-index:1}
+.dialog label{display:block;font-weight:700;margin:.9rem 0 .3rem}
+.dialog input,.dialog select{width:100%;padding:.8rem 1rem;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}
+.dialog form .btn{margin-top:1.1rem;width:100%}

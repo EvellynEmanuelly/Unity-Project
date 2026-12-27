@@ -4,7 +4,9 @@ Loja **fictícia** de assinatura de jogos (estilo Game Pass), projeto acadêmico
 HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine Unity** —
 é um site. Nenhuma cobrança real é feita.
 
-**Versão atual: 1.1.0** (limpeza e correção da base — ver `CHANGELOG.md`).
+**Versão atual: 1.2.0** (legacy-v1 + site rodando dentro do portfólio — ver `CHANGELOG.md`).
+
+▶️ **Rodando no portfólio:** https://evellynemanuelly.github.io/projetos/unity-project/
 
 ## O que tem no projeto
 
@@ -13,7 +15,11 @@ HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine
 - Tema claro e escuro com um único CSS (variáveis), preferência salva no aparelho
 - Formulário de contato com processamento em PHP (validação, CSRF, honeypot anti-spam
   e saída escapada contra XSS) e página de confirmação
-- Newsletter demonstrativa (validação local, sem envio)
+- Detalhe de cada jogo e **checkout simulado** dos planos (loja fictícia, sem cobrança;
+  assinatura salva só no aparelho)
+- Formulário sem servidor PHP (ex.: no portfólio): validado e salvo só no aparelho,
+  com confirmação; com PHP, processamento real no servidor
+- Newsletter demonstrativa (validação e registro locais, sem envio)
 - Mapa da UniFavip incorporado, responsivo
 
 ## Tecnologias
@@ -39,10 +45,10 @@ process.php       valida e processa o formulário
 confirmation.php  confirmação com dados escapados
 ```
 
-## Limitações conhecidas (próxima etapa)
+## Histórico
 
-A versão original referenciava 25 imagens, um `js/scripts.js` e 13 páginas de
-checkout que **não estavam no repositório** — tudo aparecia quebrado. Na v1.1.0 as
-capas viraram gradientes CSS e os botões apontam para as seções da própria página.
-Páginas de detalhe/checkout simulado e a publicação dentro do portfólio vêm na
-etapa 2 da revisão.
+- `legacy-v1/` — v1.0 original (2024) preservada como era, com os problemas
+  conhecidos (25 imagens, JS e 13 checkouts ausentes do repositório).
+- v1.1.0 — limpeza e correção da base (segurança, CSS único, JS próprio).
+- v1.2.0 — detalhe/checkout simulado, formulário local sem PHP e site rodando
+  dentro do portfólio.

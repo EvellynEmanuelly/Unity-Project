@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0 — 2026-12-27
+Legacy + site no portfólio:
+- `legacy-v1/` com a v1.0 original preservada como era (nota no README dela)
+- Detalhe de cada jogo ao clicar no card e checkout simulado dos planos
+  (loja fictícia, sem cobrança, sem dados de pagamento; salvo só no aparelho)
+- Formulário de contato sem servidor PHP: validado, salvo localmente e com
+  confirmação (processamento real em PHP continua no repositório)
+- Site rodando dentro do portfólio em `projetos/unity-project/`, card com
+  imagem e botão "Abrir site"
+
 ## v1.1.0 — 2026-12-27
 Limpeza e correção da base:
 - Segurança do PHP: saída escapada (fim do XSS refletido), validação completa com
@@ -17,4 +27,4 @@ Limpeza e correção da base:
 - README completo, com limitações conhecidas
 
 ## v1.0.0 — 2024-02-25
-Versão original acadêmica (HTML/CSS/PHP), preservada no histórico do Git.
+Versão original acadêmica (HTML/CSS/PHP), preservada em `legacy-v1/`.

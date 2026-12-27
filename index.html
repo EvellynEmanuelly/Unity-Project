@@ -78,19 +78,19 @@
       <article class="plan">
         <h3>Mobile</h3><p class="price">R$ 19,99<span>/mês</span></p>
         <ul><li>Centenas de jogos de alta qualidade no mobile</li><li>Novos jogos no primeiro dia</li><li>Ofertas e descontos para membros</li><li>Assinatura da UnityPlay</li></ul>
-        <a class="btn" href="#contato">Assine agora</a>
+        <button class="btn" type="button" data-plan="Mobile">Assine agora</button>
         <p class="terms">A assinatura continua automaticamente. Veja os termos.</p>
       </article>
       <article class="plan">
         <h3>Desktop</h3><p class="price">R$ 39,99<span>/mês</span></p>
         <ul><li>Centenas de jogos de alta qualidade no console e no PC</li><li>Novos jogos no primeiro dia</li><li>Descontos, promoções e vantagens para membros</li></ul>
-        <a class="btn" href="#contato">Assine agora</a>
+        <button class="btn" type="button" data-plan="Desktop">Assine agora</button>
         <p class="terms">A assinatura continua automaticamente. Veja os termos.</p>
       </article>
       <article class="plan">
         <h3>Ultimate</h3><p class="price">R$ 49,99<span>/mês</span></p>
         <ul><li>Centenas de jogos de alta qualidade no console, no PC e na nuvem</li><li>Novos jogos no primeiro dia</li><li>Descontos, promoções e vantagens para membros</li></ul>
-        <a class="btn" href="#contato">Assine agora</a>
+        <button class="btn" type="button" data-plan="Ultimate">Assine agora</button>
         <p class="terms">A assinatura continua automaticamente. Veja os termos.</p>
       </article>
     </div>
@@ -119,6 +119,7 @@
         <input type="hidden" name="csrf_token" id="csrf-token" value="">
         <button class="btn" type="submit">Enviar</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="terms">Sem servidor PHP (como no portfólio), a mensagem é validada e salva só neste aparelho; o processamento real em PHP está no repositório.</p>
       </form>
     </div>
     <div class="map">
@@ -146,5 +147,37 @@
   </div>
   <p class="copyright">UnityPlay — projeto de estudo. Loja fictícia, sem cobrança real.</p>
 </footer>
+
+<dialog id="detail-dialog" class="dialog" aria-labelledby="detail-title">
+  <button class="dialog-close" type="button" data-close aria-label="Fechar detalhes">×</button>
+  <div class="cover" id="detail-cover"><span id="detail-cover-title"></span></div>
+  <h2 id="detail-title"></h2>
+  <p class="rating" id="detail-rating"></p>
+  <p id="detail-desc"></p>
+  <p class="terms">Incluído nos planos de assinatura UnityPlay (loja fictícia de estudo).</p>
+  <a class="btn" href="#assinatura" data-close-link>Ver planos</a>
+</dialog>
+
+<dialog id="checkout-dialog" class="dialog" aria-labelledby="checkout-title">
+  <button class="dialog-close" type="button" data-close aria-label="Fechar checkout">×</button>
+  <h2 id="checkout-title">Checkout simulado</h2>
+  <p class="subtitle" id="checkout-plan"></p>
+  <form id="checkout-form" novalidate>
+    <label for="checkout-name">Nome</label>
+    <input id="checkout-name" type="text" autocomplete="name" maxlength="80" required>
+    <label for="checkout-email">E-mail</label>
+    <input id="checkout-email" type="email" autocomplete="email" maxlength="120" required>
+    <label for="checkout-method">Forma de pagamento (fictícia)</label>
+    <select id="checkout-method" required>
+      <option value="">Escolha…</option>
+      <option value="Pix fictício">Pix fictício</option>
+      <option value="Cartão fictício">Cartão fictício</option>
+      <option value="Boleto fictício">Boleto fictício</option>
+    </select>
+    <p class="terms">Loja fictícia de estudo: nenhuma cobrança real, nenhum dado de pagamento é pedido ou enviado — a assinatura simulada fica salva só neste aparelho.</p>
+    <button class="btn" type="submit">Confirmar assinatura simulada</button>
+    <p class="form-status" id="checkout-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 </body>
 </html>
