@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.6.0 — 2026-12-27
+Auditoria de segurança/integridade/código + layout menos espaçoso (pedido da Evy):
+- CSP restritiva e política de referrer; mapa em iframe com `sandbox`
+- Capas recomprimidas (480×275 WebP): 793 KB → 499 KB (−37%), integridade
+  conferida (30/30 capas, formato WebP válido, sem capa faltando/sobrando)
+- `localStorage` validado por formato e tamanho; acessibilidade da avaliação
+- PHP reforçado: tipos dos campos validados, sessão estrita/só cookies,
+  cookie `Secure` em HTTPS e cabeçalhos de segurança
+- Espaçamentos compactados (hero, seções, cards, planos, filtros, rodapé)
+  mantendo respiro legível no celular e no computador
+- Assets versionados com `?v=1.6.0`
+
 ## v1.5.2 — 2026-12-27
 Correção definitiva dos filtros ainda brancos no celular: a causa era cache
 — o HTML novo (?v=5) carregava o `styles.css` antigo guardado no aparelho

@@ -4,7 +4,7 @@ Loja **fictícia** de assinatura de jogos (estilo Game Pass), projeto acadêmico
 HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine Unity** —
 é um site. Nenhuma cobrança real é feita.
 
-**Versão atual: 1.5.2** (30 jogos com capas oficiais e filtros de busca/gênero/plataforma/ordenação — ver `CHANGELOG.md`).
+**Versão atual: 1.6.0** (30 jogos com capas oficiais e filtros de busca/gênero/plataforma/ordenação — ver `CHANGELOG.md`).
 
 ▶️ **Rodando no portfólio:** https://evellynemanuelly.github.io/projetos/unity-project/
 
@@ -21,12 +21,13 @@ HTML, CSS, JavaScript e PHP. Apesar do nome do repositório, **não usa a engine
   com confirmação; com PHP, processamento real no servidor
 - Newsletter demonstrativa (validação e registro locais, sem envio)
 - Mapa da UniFavip incorporado, responsivo
+- Segurança: CSP restritiva, sem `innerHTML`, dados locais validados e limitados, PHP com CSRF/honeypot/validação de tipos e cookies de sessão reforçados
 
 ## Tecnologias
 
 - HTML5, CSS3 (variáveis de tema) e JavaScript puro — sem jQuery e sem Font Awesome
 - PHP 8 (sessão, CSRF e validação do formulário)
-- Ícones em SVG próprio e **capas oficiais em WebP local** por jogo (cena, ícone e degradê gerados no código) — **sem fotos nem arte comercial oficial** dos jogos
+- Ícones em SVG próprio e **capas oficiais em WebP local otimizado** por jogo (marcas/artes dos respectivos donos, uso ilustrativo)
 - Tipografia moderna Sora (títulos) + Inter (texto) via Google Fonts, com fontes do sistema como reserva
 
 ## Como visualizar
